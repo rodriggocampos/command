@@ -1,0 +1,47 @@
+@startuml
+title Padrão Command - Matrícula de Aluno em Disciplina
+
+interface Tarefa {
+    +executar()
+    +cancelar()
+}
+
+class Secretaria {
+    -tarefas : List<Tarefa>
+    +executarTarefa(tarefa : Tarefa)
+    +cancelarUltimaTarefa()
+}
+
+class Disciplina {
+    -nome : String
+    -matriculado : boolean
+    +Disciplina(nome : String)
+    +getSituacao() : String
+    +matricularAluno()
+    +cancelarMatricula()
+}
+
+class MatriculaAlunoTarefa {
+    -disciplina : Disciplina
+    +MatriculaAlunoTarefa(disciplina : Disciplina)
+    +executar()
+    +cancelar()
+}
+
+class CancelarMatriculaTarefa {
+    -disciplina : Disciplina
+    +CancelarMatriculaTarefa(disciplina : Disciplina)
+    +executar()
+    +cancelar()
+}
+
+Secretaria --> Tarefa : executa
+Secretaria o-- Tarefa : histórico
+
+MatriculaAlunoTarefa ..|> Tarefa
+CancelarMatriculaTarefa ..|> Tarefa
+
+MatriculaAlunoTarefa --> Disciplina
+CancelarMatriculaTarefa --> Disciplina
+
+@enduml
